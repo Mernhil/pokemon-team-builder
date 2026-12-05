@@ -2,6 +2,18 @@
 
 Releases before 0.7.0 are described on the GitHub Releases page and in the git history.
 
+## 0.43.2 — 2026-12-05
+
+### New
+- **Regulation Set M-D** (2 Dec 2026 – 3 Mar 2027) is in and live: 24 more Pokémon (Heatran, Latias, Latios, the Regis, Cobalion, Terrakion, Virizion, Dondozo, Tatsugiri, Battle Bond Greninja and others), Mega Latias, Mega Latios, Mega Heatran (Water Compaction) and Mega Tatsugiri (Special Order), and eight items: Choice Band, Choice Specs, Assault Vest, Weakness Policy, Mirror Herb, Adrenaline Orb, Toxic Orb and Flame Orb. Nothing was removed.
+
+### Changed
+- **Ranked Seasons M-8 and M-9** are known to the regulation banner: M-9 runs on Reg M-D and the ladder resets on 6 Jan 2027, 01:59 UTC.
+- **Meta tab:** Reg M-D starts from Reg M-C's usage for what is still allowed, until its own data arrives.
+
+### Fixed
+- **Data scripts in a folder with spaces in its path** can download their sources again.
+
 ## 0.43.1 — 2026-11-11
 
 ### Fixed

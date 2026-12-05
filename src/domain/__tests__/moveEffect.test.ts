@@ -49,7 +49,7 @@ describe('formatMoveEffect', () => {
   });
 
   it('Shift Gear (new in Reg M-C): raises two stats on the user', () => {
-    expect(dex.move('shiftgear')!.legalIn).toEqual(['champions-reg-mc']);
+    expect(dex.move('shiftgear')!.legalIn).toEqual(['champions-reg-mc', 'champions-reg-md']);
     expect(effect('shiftgear')).toBe("Raises the user's Speed by 2 and Attack by 1.");
   });
 });

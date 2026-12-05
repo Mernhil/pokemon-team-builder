@@ -13,22 +13,35 @@ const dex = new Dex(data as unknown as Dataset);
 describe('Regulation overlays', () => {
   it('generates one Champions format per regulation, newest first', () => {
     const ids = FORMATS.filter((f) => f.datasetId === 'champions').map((f) => f.regulationId);
-    expect(ids).toEqual(['champions-reg-mc', 'champions-reg-mb', 'champions-reg-ma']);
+    expect(ids).toEqual(['champions-reg-md', 'champions-reg-mc', 'champions-reg-mb', 'champions-reg-ma']);
   });
 
   it('picks the live regulation by date', () => {
+    expect(currentRegulation(new Date('2026-12-02T02:01:00Z'))?.id).toBe('champions-reg-md');
+    expect(currentRegulation(new Date('2026-12-02T01:58:00Z'))?.id).toBe('champions-reg-mc');
     expect(currentRegulation(new Date('2026-10-01'))?.id).toBe('champions-reg-mc');
     expect(currentRegulation(new Date('2026-07-01'))?.id).toBe('champions-reg-mb');
     expect(currentRegulation(new Date('2026-01-01'))).toBeUndefined();
   });
 
   it('Reg M-C adds species, Megas, items and moves on top of Reg M-B', () => {
-    expect(dex.species('cinderace')!.legalIn).toEqual(['champions-reg-mc']);
+    expect(dex.species('cinderace')!.legalIn).toEqual(['champions-reg-mc', 'champions-reg-md']);
     expect(dex.species('garchomp')!.legalIn).toContain('champions-reg-mc');
     expect(dex.species('garchomp')!.megaForms).toEqual(['garchompmega', 'garchompmegaz']);
     expect(dex.megaFor('garchomp', 'garchompitez')?.id).toBe('garchompmegaz');
-    expect(dex.item('rockyhelmet')!.legalIn).toEqual(['champions-reg-mc']);
-    expect(dex.move('pyroball')!.legalIn).toEqual(['champions-reg-mc']);
+    expect(dex.item('rockyhelmet')!.legalIn).toEqual(['champions-reg-mc', 'champions-reg-md']);
+    expect(dex.move('pyroball')!.legalIn).toEqual(['champions-reg-mc', 'champions-reg-md']);
+  });
+
+  it('Reg M-D adds species, Megas, items and moves on top of Reg M-C', () => {
+    expect(dex.species('heatran')!.legalIn).toEqual(['champions-reg-md']);
+    expect(dex.species('greninjabond')!.legalIn).toEqual(['champions-reg-md']);
+    expect(dex.megaFor('heatran', 'heatranite')?.id).toBe('heatranmega');
+    expect(dex.megaFor('tatsugiridroopy', 'tatsugirinite')?.id).toBe('tatsugiridroopymega');
+    expect(dex.megaFor('latias', 'latiasite')?.id).toBe('latiasmega');
+    expect(dex.item('choiceband')!.legalIn).toEqual(['champions-reg-md']);
+    expect(dex.move('magmastorm')!.legalIn).toEqual(['champions-reg-md']);
+    expect(megaList(dex, 'champions-reg-md').length).toBe(88);
   });
 
   it('evolutions inherit their pre-evolutions\' egg and level-up moves', () => {

@@ -165,7 +165,9 @@ describe('copy to a regulation', () => {
 describe('which regulations matter', () => {
   it('finds the live one and counts down to the next', () => {
     expect(relevantRegulations(new Date('2026-10-03T12:00:00Z')).live).toBe(MC);
-    expect(relevantRegulations(new Date('2026-10-03T12:00:00Z')).next).toBeUndefined();
+    expect(relevantRegulations(new Date('2026-10-03T12:00:00Z')).next).toBe('champions-reg-md');
+    expect(relevantRegulations(new Date('2026-12-05T12:00:00Z')).live).toBe('champions-reg-md');
+    expect(relevantRegulations(new Date('2026-12-05T12:00:00Z')).next).toBeUndefined();
     expect(daysUntil('2026-12-02T00:00:00Z', Date.parse('2026-10-03T12:00:00Z'))).toBe(60);
     expect(daysUntil('2026-01-01T00:00:00Z', Date.parse('2026-10-03T12:00:00Z'))).toBe(0);
   });

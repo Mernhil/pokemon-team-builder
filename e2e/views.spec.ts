@@ -113,7 +113,7 @@ test('Champions Pokédex: Mega Evolutions filter, a Pokémon\'s Megas side by si
   const regulation = page.getByRole('combobox', { name: 'Regulation' });
 
   await page.getByRole('button', { name: 'Mega Evolutions' }).click();
-  expect(await list.getByRole('option').count()).toBe(82); // Reg M-C is live
+  expect(await list.getByRole('option').count()).toBe(88); // Reg M-D is live
   // textContent, not innerText: rows far below the fold are not rendered (content-visibility) and have no innerText.
   const texts = await list.getByRole('option').allTextContents();
   // The row starts with the dex number, then the name (the first match is the base Mega, which is listed before its -Z/-X/-Y siblings).
@@ -127,7 +127,7 @@ test('Champions Pokédex: Mega Evolutions filter, a Pokémon\'s Megas side by si
   const moveTypes = page.getByRole('group', { name: 'Filter by move type' });
   await moveTypes.getByRole('button', { name: 'Fire moves' }).click();
   await expect(page.getByText('Learns a move of a type: Fire')).toBeVisible();
-  await expect.poll(() => list.getByRole('option').count()).toBeLessThan(82);
+  await expect.poll(() => list.getByRole('option').count()).toBeLessThan(88);
   expect(await list.getByRole('option').count()).toBeGreaterThan(0);
   await expect(list.getByRole('option').filter({ hasText: 'Charizard-Mega-X' })).toHaveCount(1); // Flare Blitz
   // It combines with the Pokémon's own type, and clears with "All types".
@@ -135,7 +135,7 @@ test('Champions Pokédex: Mega Evolutions filter, a Pokémon\'s Megas side by si
   await expect(list.getByRole('option').filter({ hasText: 'Charizard-Mega-X' })).toHaveCount(0);
   await page.getByRole('group', { name: 'Filter by type' }).getByRole('button', { name: 'All types' }).click();
   await moveTypes.getByRole('button', { name: 'All types' }).click();
-  await expect.poll(() => list.getByRole('option').count()).toBe(82);
+  await expect.poll(() => list.getByRole('option').count()).toBe(88);
 
   // An older regulation has fewer Megas, and the newest additions are gone.
   const older = (await regulation.locator('option').allInnerTexts()).find((t) => t.includes('M-A'))!;
