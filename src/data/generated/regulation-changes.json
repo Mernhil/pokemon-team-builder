@@ -61,6 +61,58 @@
         ],
         "note": "Listed by a single source (metavgc.com) only; not added. Re-check on the next update."
       }
+    },
+    "champions-reg-md": {
+      "patches": {
+        "heatranmega": {
+          "name": "Heatran-Mega",
+          "abilities": {
+            "0": {
+              "before": "Flash Fire",
+              "after": "Water Compaction"
+            },
+            "H": {
+              "before": "Flame Body"
+            }
+          }
+        },
+        "tatsugiricurlymega": {
+          "name": "Tatsugiri-Curly-Mega",
+          "abilities": {
+            "0": {
+              "before": "Commander",
+              "after": "Special Order"
+            },
+            "H": {
+              "before": "Storm Drain"
+            }
+          }
+        },
+        "tatsugiridroopymega": {
+          "name": "Tatsugiri-Droopy-Mega",
+          "abilities": {
+            "0": {
+              "before": "Commander",
+              "after": "Special Order"
+            },
+            "H": {
+              "before": "Storm Drain"
+            }
+          }
+        },
+        "tatsugiristretchymega": {
+          "name": "Tatsugiri-Stretchy-Mega",
+          "abilities": {
+            "0": {
+              "before": "Commander",
+              "after": "Special Order"
+            },
+            "H": {
+              "before": "Storm Drain"
+            }
+          }
+        }
+      }
     }
   }
 }

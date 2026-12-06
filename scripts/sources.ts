@@ -11,7 +11,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 export const REPOS = {
   /** Pokémon Showdown: game mods Let's Go / BDSP / Legends that @pkmn/mods doesn't ship, and the current Champions mod (learnsets newer than @pkmn/mods'). */
-  showdown: { url: 'https://github.com/smogon/pokemon-showdown', dir: '.cache/showdown', commit: '68e5f9bc901b88477c8e9aff79b5a654fc3438a7' },
+  showdown: { url: 'https://github.com/smogon/pokemon-showdown', dir: '.cache/showdown', commit: '7aa073fb2e466ad984fa24619312f87e42543a46' },
   /** PKHeX: every game's wild-encounter tables, location and item names. */
   pkhex: { url: 'https://github.com/kwsch/PKHeX', dir: '.cache/pkhex', commit: '09e7f18fbb33635e35cf9ffcbfd3322403780f8e' },
   /** pret disassemblies / decompilations: the in-game region maps (scripts/build-maps.ts). */
@@ -59,7 +59,7 @@ export function ensure(repo: keyof typeof REPOS, paths: string[]): string {
   }
   if (!existsSync(resolve(abs, '.git'))) {
     mkdirSync(dirname(abs), { recursive: true });
-    execSync(`git clone -q --depth 1 --filter=blob:none --no-checkout ${url} ${abs}`, { stdio: 'inherit' });
+    execSync(`git clone -q --depth 1 --filter=blob:none --no-checkout ${url} "${abs}"`, { stdio: 'inherit' });
   }
   const ref = commit || 'HEAD';
   if (commit) {

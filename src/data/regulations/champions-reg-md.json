@@ -1,0 +1,46 @@
+{
+  "id": "champions-reg-md",
+  "name": "Champions · Reg M-D",
+  "shortName": "Reg M-D",
+  "game": "champions",
+  "start": "2026-12-02T02:00:00Z",
+  "end": "2027-03-03T01:59:00Z",
+  "base": { "extends": "champions-reg-mc" },
+  "addSpecies": [
+    "grumpig", "flygon", "zangoose", "seviper", "kecleon", "regirock", "regice", "registeel", "latias", "latios",
+    "porygonz", "heatran", "regigigas", "cryogonal", "cobalion", "terrakion", "virizion", "greninjabond",
+    "regieleki", "regidrago", "grafaiai", "flamigo", "dondozo", "tatsugiri", "tatsugiridroopy", "tatsugiristretchy",
+    "latiasmega", "latiosmega", "heatranmega", "tatsugiricurlymega", "tatsugiridroopymega", "tatsugiristretchymega"
+  ],
+  "removeSpecies": [],
+  "addItems": [
+    "latiasite", "latiosite", "heatranite", "tatsugirinite",
+    "choiceband", "choicespecs", "assaultvest", "weaknesspolicy", "mirrorherb", "adrenalineorb", "toxicorb", "flameorb"
+  ],
+  "removeItems": [],
+  "addMoves": [
+    "conversion", "conversion2", "crushgrip", "doodle", "dragonenergy", "lusterpurge", "magmastorm", "mistball",
+    "orderup", "thundercage"
+  ],
+  "removeMoves": [],
+  "newAbilities": [
+    { "id": "specialorder", "name": "Special Order", "shortDesc": "On switch-in, this Pokemon's Sp. Atk is raised by 1 stage." }
+  ],
+  "speciesPatches": {
+    "heatranmega": { "abilities": { "0": "Water Compaction" } },
+    "tatsugiricurlymega": { "abilities": { "0": "Special Order" } },
+    "tatsugiridroopymega": { "abilities": { "0": "Special Order" } },
+    "tatsugiristretchymega": { "abilities": { "0": "Special Order" } }
+  },
+  "sources": [
+    "https://metavgc.com/regulations/regulationm-d",
+    "https://champteams.gg/reg-m-d",
+    "https://www.pokeos.com/news/2066/Pok%C3%A9mon+Champions+Regulation+M-D:+New+Pok%C3%A9mon,+Megas+and+Items",
+    "https://pokebase.app/pokemon-champions/p/regulation-set-m-d",
+    "https://www.vice.com/en/article/pokemon-champions-regulation-m-d-new-pokemon-list/",
+    "https://github.com/smogon/pokemon-showdown/tree/7aa073fb2e466ad984fa24619312f87e42543a46/data/mods/champions",
+    "https://pocketmonsters.net/news/9776",
+    "https://www.serebii.net/pokemonchampions/rankedbattle/seasonm-9.shtml"
+  ],
+  "updatedAt": "2026-12-05"
+}

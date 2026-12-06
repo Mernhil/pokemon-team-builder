@@ -17,7 +17,10 @@ describe('ranked seasons', () => {
 
   it('currentSeason picks the running one', () => {
     expect(currentSeason(seasons, at('2026-10-17T10:00:00Z'))?.id).toBe('M-7');
-    expect(currentSeason(seasons, at('2026-11-04T02:00:00Z'))).toBeUndefined();
+    expect(currentSeason(seasons, at('2026-11-04T02:00:00Z'))?.id).toBe('M-8');
+    expect(currentSeason(seasons, at('2026-12-02T02:00:00Z'))?.id).toBe('M-9');
+    expect(seasons.find((s) => s.id === 'M-9')?.regulation).toBe('champions-reg-md');
+    expect(currentSeason(seasons, at('2027-01-06T02:00:00Z'))).toBeUndefined();
     expect(currentSeason(undefined, at('2026-10-17T10:00:00Z'))).toBeUndefined();
   });
 
